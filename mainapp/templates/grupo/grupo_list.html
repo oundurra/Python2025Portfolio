@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Lista de Grupos</h1>
+<table class="table">
+    <tr>
+        <td>Id</td>
+        <td>Nombre</td>
+        <td>Editar</td>
+        <td>Eliminar</td>
+    </tr>
+    {% for grupo in grupos %}
+    <tr>
+        <td>{{ grupo.id }}</td>
+        <td>{{ grupo.name }}</td>
+        <td><a href="{% url 'modificar_grupo' grupo.id %}">M</a></td>
+        <td><a href="{% url 'eliminar_grupo' grupo.id %}">E</a></td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock content %}

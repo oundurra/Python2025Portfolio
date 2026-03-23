@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Lista de Categorias</h1>
+<table class="table">
+    <tr>
+        <td>Código</td>
+        <td>Nombre</td>
+        <td>Editar</td>
+        <td>Eliminar</td>
+    </tr>
+    {% for categoria in categorias %}
+    <tr>
+        <td>{{ categoria.codigo }}</td>
+        <td>{{ categoria.nombre }}</td>
+        <td><a href="{% url 'modificar_categoria' categoria.codigo %}">M</a></td>
+        <td><a href="{% url 'eliminar_categoria' categoria.codigo %}">E</a></td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock content %}

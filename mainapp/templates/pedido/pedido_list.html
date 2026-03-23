@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load mathfilters %}
+{% load humanize %}
+
+{% block content %}
+<h1>Pedidos</h1>
+{% if pedidos %}
+<table class="table">
+    <tr>
+        <td>Código</td>
+        <td>Fecha</td>
+        {% if user.is_superuser %}
+        <td>Cliente</td>
+        {% endif %}
+        <td>Productos</td>
+    </tr>
+    {% for pedido in pedidos %}
+    <tr>
+        <td>{{ pedido.id }}</td>
+        <td>{{ pedido.fecha }}</td>
+        {% if user.is_superuser %}
+        <td>{{ pedido.cliente }}</td>
+        {% endif %}
+        <td>
+            <table class="table">
+                {% for detalle in pedidos_detalle %}
+                {% if detalle.pedido == pedido %}
+                <tr>
+                    <td>{{ detalle.producto.nombre }}</td>
+                    <td><span>$</span>{{ detalle.precio|intcomma }}</td>
+                    <td>{{ detalle.cantidad }}</td>
+                </tr>
+                {% endif %}
+                {% endfor %}
+            </table>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Usted no tiene pedidos.</p>
+{% endif %}
+{% endblock content %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Lista de Stock</h1>
+<table class="table">
+    <tr>
+        <td>Producto</td>
+        <td>Cantidad</td>
+    </tr>
+    {% for stock in stocks %}
+    <tr>
+        <td>{{ stock.producto.nombre }}</td>
+        <td>{{ stock.cantidad }}</td>
+        <td><a href="{% url 'modificar_stock' stock.producto.codigo %}">M</a></td>
+        <td><a href="{% url 'eliminar_stock' stock.producto.codigo %}">E</a></td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock content %}

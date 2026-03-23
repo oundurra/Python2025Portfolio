@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load mathfilters %}
+
+{% block content %}
+<h1>Carrito de Compras</h1>
+{% if carrito.items %}
+<table class="table">
+    <tr>
+        <td>Código</td>
+        <td>Nombre</td>
+        <td>Cantidad</td>
+        <td>Precio</td>
+        <td>Subtotal</td>
+        <td>Agregar</td>
+        <td>Quitar</td>
+        <td>Eliminar</td>
+    </tr>
+    {% with total=0 %}
+    {% endwith %}
+    {% for key, producto in carrito.items %}
+    <tr>
+        <td>{{ key }}</td>
+        <td>{{ producto.nombre }}</td>
+        <td>{{ producto.cantidad }}</td>
+        <td>{{ producto.precio }}</td>
+        <td>{{ producto.precio|mul:producto.cantidad}}</td>
+        <td><a href="{% url 'carrito_agregar' key %}">A</a></td>
+        <td><a href="{% url 'carrito_quitar' key %}">Q</a></td>
+        <td><a href="{% url 'carrito_eliminar' key %}">E</a></td>
+    </tr>
+    {% with total=total|add:producto.precio|mul:producto.cantidad %}
+    {% endwith %}
+    {% endfor %}
+</table>
+
+<table class="table">
+    <tr>
+        <td>Total a pagar:</td>
+        <td>{{ total }}</td>
+        <td><button onclick="location.href='{% url "pedido_agregar" %}'" type="button"
+                        class="btn btn-success">Confirmar Pedido</button></td>
+    </tr>
+</table>
+{% else %}
+    <p>El carrito de compras está vacío, para agrear productos presione <a href="{% url 'index' %}">aquí</a>.</p>
+{% endif %}
+
+{% endblock content %}
